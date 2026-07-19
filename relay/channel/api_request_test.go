@@ -4,11 +4,15 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
+	"github.com/QuantumNous/new-api/dto"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )
+
+const testPoolMetadataSecret = "0123456789abcdef0123456789abcdef"
 
 func TestProcessHeaderOverride_ChannelTestSkipsPassthroughRules(t *testing.T) {
 	t.Parallel()
@@ -190,4 +194,65 @@ func TestProcessHeaderOverride_PassHeadersTemplateSetsRuntimeHeaders(t *testing.
 	require.Equal(t, "Codex CLI", upstreamReq.Header.Get("Originator"))
 	require.Equal(t, "sess-123", upstreamReq.Header.Get("Session_id"))
 	require.Empty(t, upstreamReq.Header.Get("X-Codex-Beta-Features"))
+}
+
+func TestApplyPoolTrustedMetadataDisabledLeavesHeadersUnchanged(t *testing.T) {
+	t.Setenv("POOL_CONNECTOR_METADATA_SECRET", "")
+	req := httptest.NewRequest(http.MethodPost, "https://pool.example/v1/chat/completions", nil)
+	req.Header.Set("X-Pool-User-Id", "untrusted")
+	info := &relaycommon.RelayInfo{ChannelMeta: &relaycommon.ChannelMeta{}}
+
+	require.NoError(t, applyPoolTrustedMetadata(req, info, time.Unix(1784500000, 0)))
+	require.Equal(t, "untrusted", req.Header.Get("X-Pool-User-Id"))
+}
+
+func TestApplyPoolTrustedMetadataOverridesHeaderOverride(t *testing.T) {
+	t.Setenv("POOL_CONNECTOR_METADATA_SECRET", testPoolMetadataSecret)
+	t.Setenv("POOL_CONNECTOR_DEFAULT_TRAFFIC_CLASS", "economy")
+	t.Setenv("POOL_CONNECTOR_TRAFFIC_CLASS_MAP", `{"vip":"reliable"}`)
+	t.Setenv("POOL_CONNECTOR_PRICE_VERSION", "prices-v1")
+	req := httptest.NewRequest(http.MethodPost, "https://pool.example/v1/chat/completions", nil)
+	applyHeaderOverrideToRequest(req, map[string]string{
+		"X-Pool-User-Id":   "attacker",
+		"X-Pool-Signature": "forged",
+	})
+	info := &relaycommon.RelayInfo{
+		RequestId: "req-123", UserId: 42, TokenId: 7, UsingGroup: "vip",
+		ChannelMeta: &relaycommon.ChannelMeta{
+			ChannelSetting: dto.ChannelSettings{PoolTrustedMetadata: true},
+		},
+	}
+
+	require.NoError(t, applyPoolTrustedMetadata(req, info, time.Unix(1784500000, 0)))
+	require.Equal(t, "42", req.Header.Get("X-Pool-User-Id"))
+	require.Equal(t, "7", req.Header.Get("X-Pool-Token-Id"))
+	require.Equal(t, "reliable", req.Header.Get("X-Pool-Traffic-Class"))
+	require.NotEqual(t, "forged", req.Header.Get("X-Pool-Signature"))
+}
+
+func TestApplyPoolTrustedMetadataFailsClosed(t *testing.T) {
+	baseInfo := func() *relaycommon.RelayInfo {
+		return &relaycommon.RelayInfo{
+			RequestId: "req-123", UserId: 42, TokenId: 7,
+			ChannelMeta: &relaycommon.ChannelMeta{
+				ChannelSetting: dto.ChannelSettings{PoolTrustedMetadata: true},
+			},
+		}
+	}
+
+	t.Run("missing secret", func(t *testing.T) {
+		t.Setenv("POOL_CONNECTOR_METADATA_SECRET", "")
+		req := httptest.NewRequest(http.MethodPost, "https://pool.example", nil)
+		require.Error(t, applyPoolTrustedMetadata(req, baseInfo(), time.Now()))
+		require.Empty(t, req.Header.Get("X-Pool-Signature"))
+	})
+
+	t.Run("invalid identity", func(t *testing.T) {
+		t.Setenv("POOL_CONNECTOR_METADATA_SECRET", testPoolMetadataSecret)
+		info := baseInfo()
+		info.UserId = 0
+		req := httptest.NewRequest(http.MethodPost, "https://pool.example", nil)
+		require.Error(t, applyPoolTrustedMetadata(req, info, time.Now()))
+		require.Empty(t, req.Header.Get("X-Pool-Signature"))
+	})
 }

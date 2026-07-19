@@ -3211,6 +3211,8 @@
     "Pass request body directly to upstream": "Truyền phần thân yêu cầu trực tiếp lên upstream",
     "Pass specified request headers to upstream": "Chuyển tiếp header yêu cầu chỉ định lên upstream",
     "Pass Through Body": "Xuyên qua cơ thể",
+    "Pool Connector Trusted Metadata": "Siêu dữ liệu tin cậy của Pool Connector",
+    "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity": "Chỉ bật cho kênh Pool Connector tự lưu trữ; các tiêu đề X-Pool-* của máy khách được thay bằng danh tính máy chủ có chữ ký HMAC",
     "Pass Through Headers": "Truyền header qua",
     "Pass through the anthropic-beta header for beta features": "Chuyển tiếp header anthropic-beta cho tính năng beta",
     "Pass through the include field for usage obfuscation": "Chuyển tiếp trường include cho che giấu sử dụng",

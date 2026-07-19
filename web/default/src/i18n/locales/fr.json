@@ -3211,6 +3211,8 @@
     "Pass request body directly to upstream": "Transmettre le corps de la requête directement à l'upstream",
     "Pass specified request headers to upstream": "Transmettre les en-têtes de requête spécifiés en amont",
     "Pass Through Body": "Corps de transmission directe",
+    "Pool Connector Trusted Metadata": "Métadonnées fiables du Pool Connector",
+    "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity": "À activer uniquement pour un canal Pool Connector auto-hébergé ; les en-têtes X-Pool-* du client sont remplacés par une identité serveur signée par HMAC",
     "Pass Through Headers": "Transmettre les en-têtes",
     "Pass through the anthropic-beta header for beta features": "Transmettre l'en-tête anthropic-beta pour les fonctionnalités bêta",
     "Pass through the include field for usage obfuscation": "Transmettre le champ include pour l'obfuscation d'utilisation",

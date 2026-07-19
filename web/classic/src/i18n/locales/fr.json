@@ -3424,6 +3424,8 @@
     "选择部署位置（可多选）": "Select deployment location(s) (multiple selections allowed)",
     "选择预设模板（可选）": "Sélectionner un modèle prédéfini (optionnel)",
     "透传请求体": "Corps de transmission",
+    "Pool Connector 可信元数据": "Métadonnées fiables du Pool Connector",
+    "仅对自建 Pool Connector 渠道启用；覆盖客户端 X-Pool-* 请求头并附加服务端 HMAC 身份签名": "À activer uniquement pour un canal Pool Connector auto-hébergé ; remplace les en-têtes X-Pool-* du client et ajoute une identité serveur signée par HMAC",
     "透传请求头": "",
     "递归": "Récursif",
     "递归策略": "Stratégie récursive",

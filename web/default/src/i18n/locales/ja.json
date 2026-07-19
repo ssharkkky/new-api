@@ -3211,6 +3211,8 @@
     "Pass request body directly to upstream": "リクエストボディを直接アップストリームに渡す",
     "Pass specified request headers to upstream": "指定のリクエストヘッダーを上流に透過",
     "Pass Through Body": "ボディをパススルー",
+    "Pool Connector Trusted Metadata": "Pool Connector の信頼済みメタデータ",
+    "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity": "セルフホストの Pool Connector チャネルでのみ有効にしてください。クライアントの X-Pool-* ヘッダーは HMAC 署名されたサーバー ID に置き換えられます",
     "Pass Through Headers": "ヘッダー透過",
     "Pass through the anthropic-beta header for beta features": "ベータ機能用に anthropic-beta ヘッダーをパススルー",
     "Pass through the include field for usage obfuscation": "使用量難読化用に include フィールドをパススルー",

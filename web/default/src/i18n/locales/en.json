@@ -3211,6 +3211,8 @@
     "Pass request body directly to upstream": "Pass request body directly to upstream",
     "Pass specified request headers to upstream": "Pass specified request headers to upstream",
     "Pass Through Body": "Pass Through Body",
+    "Pool Connector Trusted Metadata": "Pool Connector Trusted Metadata",
+    "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity": "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity",
     "Pass Through Headers": "Pass Through Headers",
     "Pass through the anthropic-beta header for beta features": "Pass through the anthropic-beta header for beta features",
     "Pass through the include field for usage obfuscation": "Pass through the include field for usage obfuscation",

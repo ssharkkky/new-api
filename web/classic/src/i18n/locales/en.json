@@ -3548,6 +3548,8 @@
     "选择预设...": "Select preset...",
     "选择预设模板（可选）": "Select Preset Template (optional)",
     "透传请求体": "Pass through body",
+    "Pool Connector 可信元数据": "Pool Connector trusted metadata",
+    "仅对自建 Pool Connector 渠道启用；覆盖客户端 X-Pool-* 请求头并附加服务端 HMAC 身份签名": "Enable only for a self-hosted Pool Connector channel; replace client X-Pool-* headers and attach an HMAC-signed server identity",
     "透传请求头": "",
     "递归": "Recursive",
     "递归策略": "Recursion Strategy",

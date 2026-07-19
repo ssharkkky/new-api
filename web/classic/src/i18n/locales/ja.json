@@ -3393,6 +3393,8 @@
     "选择部署位置（可多选）": "Select deployment location(s) (multiple selections allowed)",
     "选择预设模板（可选）": "プリセットテンプレートを選択（オプション）",
     "透传请求体": "リクエストボディパススルー",
+    "Pool Connector 可信元数据": "Pool Connector の信頼済みメタデータ",
+    "仅对自建 Pool Connector 渠道启用；覆盖客户端 X-Pool-* 请求头并附加服务端 HMAC 身份签名": "セルフホストの Pool Connector チャネルでのみ有効にし、クライアントの X-Pool-* ヘッダーを上書きして HMAC 署名済みのサーバー ID を付加します",
     "透传请求头": "",
     "递归": "再帰",
     "递归策略": "再帰戦略",

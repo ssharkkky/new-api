@@ -3211,6 +3211,8 @@
     "Pass request body directly to upstream": "将请求体直接传递给上游",
     "Pass specified request headers to upstream": "把指定请求头透传到上游请求",
     "Pass Through Body": "透传请求体",
+    "Pool Connector Trusted Metadata": "Pool Connector 可信元数据",
+    "Enable only for a self-hosted Pool Connector channel; client X-Pool-* headers are replaced with an HMAC-signed server identity": "仅对自建 Pool Connector 渠道启用；客户端 X-Pool-* 请求头将被替换为服务端 HMAC 签名身份",
     "Pass Through Headers": "请求头透传",
     "Pass through the anthropic-beta header for beta features": "透传 anthropic-beta 头部以使用 beta 功能",
     "Pass through the include field for usage obfuscation": "透传 include 字段以用于用量混淆",

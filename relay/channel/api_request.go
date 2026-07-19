@@ -13,6 +13,7 @@ import (
 
 	common2 "github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/logger"
+	"github.com/QuantumNous/new-api/pkg/poolmetadata"
 	"github.com/QuantumNous/new-api/relay/common"
 	"github.com/QuantumNous/new-api/relay/constant"
 	"github.com/QuantumNous/new-api/relay/helper"
@@ -327,6 +328,9 @@ func DoApiRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBody
 		return nil, err
 	}
 	applyHeaderOverrideToRequest(req, headerOverride)
+	if err := applyPoolTrustedMetadata(req, info, time.Now()); err != nil {
+		return nil, err
+	}
 	resp, err := doRequest(c, req, info)
 	if err != nil {
 		return nil, fmt.Errorf("do request failed: %w", err)
@@ -359,11 +363,30 @@ func DoFormRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBod
 		return nil, err
 	}
 	applyHeaderOverrideToRequest(req, headerOverride)
+	if err := applyPoolTrustedMetadata(req, info, time.Now()); err != nil {
+		return nil, err
+	}
 	resp, err := doRequest(c, req, info)
 	if err != nil {
 		return nil, fmt.Errorf("do request failed: %w", err)
 	}
 	return resp, nil
+}
+
+func applyPoolTrustedMetadata(req *http.Request, info *common.RelayInfo, now time.Time) error {
+	if req == nil || info == nil || info.ChannelMeta == nil || !info.ChannelSetting.PoolTrustedMetadata {
+		return nil
+	}
+	config, err := poolmetadata.ConfigFromEnv()
+	if err != nil {
+		return fmt.Errorf("load Pool Connector trusted metadata config: %w", err)
+	}
+	if err := poolmetadata.Apply(req.Header, config, poolmetadata.Identity{
+		RequestID: info.RequestId, UserID: info.UserId, TokenID: info.TokenId, Group: info.UsingGroup,
+	}, now); err != nil {
+		return fmt.Errorf("sign Pool Connector trusted metadata: %w", err)
+	}
+	return nil
 }
 
 func DoWssRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBody io.Reader) (*websocket.Conn, error) {
@@ -386,6 +409,10 @@ func DoWssRequest(a Adaptor, c *gin.Context, info *common.RelayInfo, requestBody
 		targetHeader.Set(key, value)
 	}
 	targetHeader.Set("Content-Type", c.Request.Header.Get("Content-Type"))
+	poolRequest := &http.Request{Header: targetHeader}
+	if err := applyPoolTrustedMetadata(poolRequest, info, time.Now()); err != nil {
+		return nil, err
+	}
 	targetConn, _, err := websocket.DefaultDialer.Dial(fullRequestURL, targetHeader)
 	if err != nil {
 		return nil, fmt.Errorf("dial failed to %s: %w", common.SanitizeURLForLog(fullRequestURL), err)

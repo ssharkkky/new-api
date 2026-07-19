@@ -3891,6 +3891,8 @@
     "选择预设模板（可选）": "Chọn mẫu đặt trước (tùy chọn)",
     "选项": "Tùy chọn",
     "透传请求体": "Truyền qua thân yêu cầu",
+    "Pool Connector 可信元数据": "Siêu dữ liệu tin cậy của Pool Connector",
+    "仅对自建 Pool Connector 渠道启用；覆盖客户端 X-Pool-* 请求头并附加服务端 HMAC 身份签名": "Chỉ bật cho kênh Pool Connector tự lưu trữ; ghi đè các tiêu đề X-Pool-* của máy khách và gắn danh tính máy chủ có chữ ký HMAC",
     "透传请求头": "",
     "递归": "Đệ quy",
     "递归策略": "Chiến lược đệ quy",
